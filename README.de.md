@@ -861,7 +861,7 @@ scrcpy --forward-all-clicks
 
 #### APK installieren
 
-Um eine AKP zu installieren, kann diese per Drag-and-drop auf das _scrcpy_-Fenster gezogen werden.
+Um eine APK zu installieren, kann diese per Drag-and-drop auf das _scrcpy_-Fenster gezogen werden.
 
 Dabei erfolgt kein visuelles Feedback, ein Log wird in die Konsole ausgegeben.
 
