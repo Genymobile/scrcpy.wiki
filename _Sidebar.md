@@ -1,1 +1,1 @@
-https://github.com/Genymobile/scrcpy.wiki.git
+https://github.com/cult-of-vecna/scrcpy.wiki.git
