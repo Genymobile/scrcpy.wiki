@@ -6,7 +6,7 @@ Welcome to the scrcpy wiki!
 
 The [README] is available in the following languages:
 
-[README]: https://github.com/cult-of-vecna/scrcpy/blob/master/README.md
+[README]: https://github.com/Genymobile/scrcpy/blob/master/README.md
 
 - [Deutsch (German, `de`) - v1.22](README.de)
 - [Indonesian (Indonesia, `id`) - v1.16](README.id)
@@ -23,7 +23,7 @@ The [README] is available in the following languages:
 
 The [FAQ] is available in the following languages:
 
-[FAQ]: https://github.com/cult-of-vecna/scrcpy/blob/master/FAQ.md
+[FAQ]: https://github.com/Genymobile/scrcpy/blob/master/FAQ.md
 
  - [Italiano (Italiano, `it`) - v1.19](FAQ.it)
  - [한국어 (Korean, `ko`) - v1.11](FAQ.ko)
