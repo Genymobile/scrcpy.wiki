@@ -1,1 +1,0 @@
-https://github.com/cult-of-vecna/scrcpy.wiki.git
