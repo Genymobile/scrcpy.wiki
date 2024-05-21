@@ -6,6 +6,24 @@ _Apri le [FAQ] originali e sempre aggiornate._
 
 Questi sono i problemi più comuni riportati e i loro stati.
 
+- [Domande Frequenti (FAQ)](#domande-frequenti-faq)
+  - [Problemi di `adb`](#problemi-di-adb)
+    - [`adb` not found (`adb` non trovato)](#adb-not-found-adb-non-trovato)
+    - [Device unauthorized (Dispositivo non autorizzato)](#device-unauthorized-dispositivo-non-autorizzato)
+    - [Device not detected (Dispositivo non rilevato)](#device-not-detected-dispositivo-non-rilevato)
+    - [Più dispositivi connessi](#più-dispositivi-connessi)
+    - [Conflitti tra versioni di adb](#conflitti-tra-versioni-di-adb)
+    - [Device disconnected (Dispositivo disconnesso)](#device-disconnected-dispositivo-disconnesso)
+  - [Problemi di controllo](#problemi-di-controllo)
+    - [Mouse e tastiera non funzionano](#mouse-e-tastiera-non-funzionano)
+    - [I caratteri speciali non funzionano](#i-caratteri-speciali-non-funzionano)
+  - [Problemi del client](#problemi-del-client)
+    - [La qualità è bassa](#la-qualità-è-bassa)
+    - [Problema con Wayland](#problema-con-wayland)
+    - [Crash del compositore KWin](#crash-del-compositore-kwin)
+  - [Crash](#crash)
+    - [Eccezione](#eccezione)
+  - [Linea di comando in Windows](#linea-di-comando-in-windows)
 
 ## Problemi di `adb`
 
