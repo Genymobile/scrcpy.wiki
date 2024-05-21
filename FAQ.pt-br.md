@@ -8,6 +8,25 @@ Aqui ficam os problemas mais comuns reportados e seus estados.
 
 Se você encontrar algum erro, o primeiro passo é atualizar para a última versão.
 
+- [Perguntas Frequentes](#perguntas-frequentes)
+  - [Problemas com `adb`](#problemas-com-adb)
+    - [`adb` não encontrado](#adb-não-encontrado)
+    - [Dispositivo não detectado](#dispositivo-não-detectado)
+    - [Dispositivo não autorizado](#dispositivo-não-autorizado)
+    - [Diversos dispositivos conectados](#diversos-dispositivos-conectados)
+    - [Conflitos entre versões do adb](#conflitos-entre-versões-do-adb)
+    - [Dispositivo desconectado](#dispositivo-desconectado)
+  - [Problema com os controles](#problema-com-os-controles)
+    - [Mouse e teclado não funcionam](#mouse-e-teclado-não-funcionam)
+    - [Caracteres especiais não funcionam](#caracteres-especiais-não-funcionam)
+  - [Problemas no cliente](#problemas-no-cliente)
+    - [Está com baixa qualidade](#está-com-baixa-qualidade)
+    - [Problemas com Wayland](#problemas-com-wayland)
+    - [Compositor KWin crashando](#compositor-kwin-crashando)
+  - [Crash](#crash)
+    - [Exceção](#exceção)
+  - [Linha de comando no Windows](#linha-de-comando-no-windows)
+
 ## Problemas com `adb`
 
 `scrcpy` executa comandos `adb` para iniciar a conexão com o dispositivo.
