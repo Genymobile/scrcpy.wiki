@@ -1,24 +1,24 @@
-Solo se garantiza que el archivo [README] original esté actualizado.
+_Se garantiza que únicamente el archivo [README] original esté actualizado._
 
 [README]: https://github.com/Genymobile/scrcpy/blob/master/README.md
 
 # scrcpy (v1.21)
 
-<img src="data/icon.svg" width="128" height="128" alt="scrcpy" align="right" />
+<img src="https://github.com/Genymobile/scrcpy/blob/master/app/data/icon.svg" width="128" height="128" alt="scrcpy" align="right" />
 
 Este programa proporciona acceso remoto a un dispositivo Android conectado
 por USB (o [por TCP/IP](#conexión)). No requiere acceso _root_.
 Compatible con _GNU/Linux_, _Windows_ y _macOS_.
 
-![screenshot](assets/screenshot-debian-600.jpg)
+![screenshot](https://github.com/Genymobile/scrcpy/blob/master/assets/screenshot-debian-600.jpg)
 
 Características:
- - **ligero**: solo muestra la imagen del dispositivo y proporciona control sobre el mismo
+ - **ligereza**: solo muestra la imagen del dispositivo y proporciona control sobre el mismo
  - **rendimiento**: 30~120fps, dependiendo del dispositivo
  - **calidad**: 1920×1080 o superior
  - **baja latencia**: [35~70ms][lowlatency]
  - **inicio rápido**: ~1 segundo para mostrar la primera imagen
- - **no es intrusivo**: no instala ninguna aplicación en el dispositivo
+ - **no intrusivo**: no instala ninguna aplicación en el dispositivo
  - **fuera de línea**: sin cuentas, sin anuncios, no requiere acceso a internet
  - **libertad**: software gratis y de código abierto
 
