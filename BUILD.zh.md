@@ -27,8 +27,11 @@ javac -bootclasspath "$ANDROID_JAR;$LAMBDA_JAR" \
     ${SRC[@]}
 ```
 最后
+
 `ANDROID_HOME=F:/sdk ./win_build_without_gradle.sh`
 
  需要jdk>=11;
+
 如果默认是J8，找到jdk11的路径插入j8前
+
  `PATH=/d/jdk11/jre/bin:$PATH`
