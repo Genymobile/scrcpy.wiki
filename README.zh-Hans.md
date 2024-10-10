@@ -4,11 +4,11 @@ _只有原版的 [README] 是保证最新的。_
 
 [README]: https://github.com/Genymobile/scrcpy/blob/master/README.md
 
-Current version is based on [c00a9ea]
+Translation based on version [2.7]
 
-本文根据 [c00a9ea] 进行翻译。
+本文根据 [2.7] 版本进行翻译。
 
-[c00a9ea]: https://github.com/Genymobile/scrcpy/blob/c00a9ead5e383b00d6b36464c2b234909720f095/README.md
+[2.7]: https://github.com/Genymobile/scrcpy/blob/v2.7/README.md?plain=1
 
 **这个GitHub仓库 (<https://github.com/Genymobile/scrcpy>) 是该项目唯一的官方来源。不要从随机网站下载发布版本，即使它们的名称包含 `scrcpy`。**
 
@@ -20,7 +20,7 @@ _发音 "**scr**een **c**o**py**"_
 
 这个应用程序可以镜像通过USB或[通过TCP/IP](doc/connection.md#tcpip-wireless)连接的安卓设备（视频和音频），并允许使用电脑的键盘和鼠标控制设备。它不需要任何_root_权限。它可以在_Linux_、_Windows_和_macOS_上运行。
 
-![截图](assets/screenshot-debian-600.jpg)
+![screenshot](assets/screenshot-debian-600.jpg)
 
 它的重点是：
 
