@@ -14,13 +14,13 @@ Translation based on version [2.7]
 
 # scrcpy (v2.7)
 
-<img src="app/data/icon.svg" width="128" height="128" alt="scrcpy" align="right" />
+<img src="https://github.com/Genymobile/scrcpy/raw/v2.7/app/data/icon.svg" width="128" height="128" alt="scrcpy" align="right" />
 
 _发音 "**scr**een **c**o**py**"_
 
 这个应用程序可以镜像通过USB或[通过TCP/IP](doc/connection.md#tcpip-wireless)连接的安卓设备（视频和音频），并允许使用电脑的键盘和鼠标控制设备。它不需要任何_root_权限。它可以在_Linux_、_Windows_和_macOS_上运行。
 
-![screenshot](assets/screenshot-debian-600.jpg)
+![screenshot](https://github.com/Genymobile/scrcpy/raw/v2.7/assets/screenshot-debian-600.jpg)
 
 它的重点是：
 
