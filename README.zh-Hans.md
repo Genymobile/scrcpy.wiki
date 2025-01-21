@@ -1,120 +1,126 @@
 _Only the original [README] is guaranteed to be up-to-date._
 
-_只有原版的 [README] 是保证最新的。_
+只有原版的 [README] 是保证最新的。
 
-[README]: https://github.com/Genymobile/scrcpy/blob/master/README.md
+**此 GitHub repo (<https://github.com/Genymobile/scrcpy>) 是该项目的唯一官方来源。请勿从随机网站下载版本，即使其名称包含 `scrcpy`。**
 
-Translation based on version [2.7]
+# scrcpy (v3.1)
 
-本文根据 [2.7] 版本进行翻译。
+<img src="https://github.com/Genymobile/scrcpy/raw/master/app/data/icon.svg" width="128" height="128" alt="scrcpy" align="right" />
 
-[2.7]: https://github.com/Genymobile/scrcpy/blob/v2.7/README.md?plain=1
+_发音为“**scr**een **c**o**py**”_
 
-**这个GitHub仓库 (<https://github.com/Genymobile/scrcpy>) 是该项目唯一的官方来源。不要从随机网站下载发布版本，即使它们的名称包含 `scrcpy`。**
+此应用程序镜像通过 USB 或 [通过 TCP/IP](doc/connection.md#tcpip-wireless) 连接的 Android 设备（视频和音频），并允许使用计算机的键盘和鼠标控制设备。它不需要任何 _root_ 访问权限。它适用于 _Linux_、_Windows_ 和 _macOS_。
 
-# scrcpy (v2.7)
+![screenshot](https://github.com/Genymobile/scrcpy/raw/master/assets/screenshot-debian-600.jpg)
 
-<img src="https://github.com/Genymobile/scrcpy/raw/v2.7/app/data/icon.svg" width="128" height="128" alt="scrcpy" align="right" />
+它专注于：
 
-_发音 "**scr**een **c**o**py**"_
+- **轻量**：原生，仅显示设备屏幕
+- **高效**：30~120fps，取决于设备
+- **优质**：1920×1080 或更高
+- **低延迟**：[35~70ms][低延迟]
+- **高速**：~1 秒显示第一张图片
+- **非侵入性**：Android 设备上没有安装任何内容
+- **安全**：无需帐户、无广告、无需互联网
+- **自由**：免费开源软件
 
-这个应用程序可以镜像通过USB或[通过TCP/IP](doc/connection.md#tcpip-wireless)连接的安卓设备（视频和音频），并允许使用电脑的键盘和鼠标控制设备。它不需要任何_root_权限。它可以在_Linux_、_Windows_和_macOS_上运行。
+[低延迟]：https://github.com/Genymobile/scrcpy/pull/646
 
-![screenshot](https://github.com/Genymobile/scrcpy/raw/v2.7/assets/screenshot-debian-600.jpg)
+它的功能包括：
+- [音频转发](doc/audio.md) (Android 11+)
+- [屏幕录制](doc/recording.md)
+- [虚拟显示](doc/virtual_display.md)
+- 在 [Android 设备屏幕关闭](doc/device.md#turn-screen-off) 的情况下镜像
+- [跨设备剪切板共享](doc/control.md#copy-paste)
+- [可选镜像质量](doc/video.md)
+- [摄像头镜像](doc/camera.md) (Android 12+)
+- [镜像为网络摄像头 (V4L2)](doc/v4l2.md) (仅限 Linux)
+- 物理 [键盘](https://github.com/Genymobile/scrcpy/blob/master/doc/keyboard.md#physical-keyboard-simulation) 和 [鼠标](https://github.com/Genymobile/scrcpy/blob/master/doc/keyboard.md#physical-keyboard-simulation) 模拟 (HID)
+- [游戏手柄](doc/gamepad.md) 支持
+- [OTG 模式](doc/otg.md)
+- 等等…
 
-它的重点是：
+## 先决条件
 
- - **轻量**: 原生，仅显示设备屏幕
- - **性能**: 30~120fps，取决于设备
- - **质量**: 1920×1080或更高
- - **低延迟**: [35~70ms][lowlatency]
- - **启动时间短**: ~1秒显示第一张图片
- - **无侵入性**: 不会在安卓设备上留下任何安装痕迹
- - **用户受益**: 无需账户，无广告，无需网络
- - **免费**: 免费和开源软件
+Android 设备至少需要 API 21（Android 5.0）。
 
-[lowlatency]: https://github.com/Genymobile/scrcpy/pull/646
+API >= 30（Android 11+）支持 [音频转发](doc/audio.md)。
 
-其功能包括：
- - [音频转发](doc/audio.md) (Android 11+)
- - [录制](doc/recording.md)
- - 在[安卓设备屏幕关闭](doc/device.md#turn-screen-off)情况下镜像
- - [双向复制粘贴](doc/control.md#copy-paste)
- - [可配置质量](doc/video.md)
- - [摄像头镜像](doc/camera.md) (Android 12+)
- - 作为网络摄像头镜像 (V4L2) (仅限Linux)
- - 物理[键盘][hid-keyboard]和[鼠标][hid-mouse]模拟 (HID)
- - [游戏手柄](doc/gamepad.md)支持
- - [OTG模式](doc/otg.md)
- - 以及更多…
-
-[hid-keyboard]: doc/keyboard.md#physical-keyboard-simulation
-[hid-mouse]: doc/mouse.md#physical-mouse-simulation
-
-## 前提条件
-
-安卓设备至少需要API 21 (Android 5.0)。
-
-[音频转发](doc/audio.md) 支持API >= 30 (Android 11+)。
-
-确保你在设备上[启用了USB调试][enable-adb]。
+确保您在设备上 [启用 `USB 调试`][enable-adb]。
 
 [enable-adb]: https://developer.android.com/studio/debug/dev-options#enable
 
-在一些设备上（尤其是小米），你可能会遇到以下错误：
+在某些设备上（尤其是小米），您可能会遇到以下错误：
 
 ```
 java.lang.SecurityException: Injecting input events requires the caller (or the source of the instrumentation, if any) to have the INJECT_EVENTS permission.
 ```
 
-在这种情况下，你需要启用[一个额外的选项][control] `USB调试 (安全设置)`（这是一个不同于`USB调试`的项目）以使用键盘和鼠标控制设备。设置此选项后需要重启设备。
+在这种情况下，您需要启用[附加选项][控制]`USB调试（安全设置）`（这是与`USB调试`的额外选项）以使用键盘和鼠标对其进行控制。设置此选项后，可能需要重启设备。
 
-[control]: https://github.com/Genymobile/scrcpy/issues/70#issuecomment-373286323
+[控制]：https://github.com/Genymobile/scrcpy/issues/70#issuecomment-373286323
 
 请注意，在[OTG模式](doc/otg.md)下运行scrcpy不需要USB调试。
 
-## 获取应用
+## 获取应用程序
 
- - [Linux](doc/linux.md)
- - [Windows](doc/windows.md)
- - [macOS](doc/macos.md)
+- [Linux](doc/linux.md)
+- [Windows](doc/windows.md)（阅读 [如何运行](doc/windows.md#run))
+- [macOS](doc/macos.md)
+
+## 必知技巧
+
+- [降低分辨率](doc/video.md#size) 可大幅提高性能
+(`scrcpy -m1024`)
+- [_右键单击_](doc/mouse.md#mouse-bindings) 触发 `BACK`
+- [_中键单击_](doc/mouse.md#mouse-bindings) 触发 `HOME`
+- <kbd>Alt</kbd>+<kbd>f</kbd> 切换 [全屏](doc/window.md#fullscreen)
+- 还有许多其他[快捷方式](doc/shortcuts.md)
 
 ## 使用示例
 
-有很多选项，在单独的页面中有[文档](#user-documentation)。以下是一些常见示例。
+有很多选项，[记录](https://github.com/Genymobile/scrcpy#user-documentation)在单独的页面中。
+以下只是一些常见示例。
 
- - 以H.265格式捕获屏幕（更高质量），限制大小为1920，限制帧率为60fps，禁用音频，并通过模拟物理键盘控制设备：
+- 以 H.265（更高质量）格式捕获屏幕，将尺寸限制为 1920，将帧速率限制为 60fps，禁用音频，并通过模拟物理键盘来控制设备：
 
-    ```bash
-    scrcpy --video-codec=h265 --max-size=1920 --max-fps=60 --no-audio --keyboard=uhid
-    scrcpy --video-codec=h265 -m1920 --max-fps=60 --no-audio -K  # 简短版本
-    ```
+```bash
+scrcpy --video-codec=h265 --max-size=1920 --max-fps=60 --no-audio --keyboard=uhid
+scrcpy --video-codec=h265 -m1920 --max-fps=60 --no-audio -K # 简写
+```
 
- - 使用设备摄像头录制1920x1080的H.265格式到MP4文件1920x1080（和麦克风）：
+- 在新的虚拟显示器（与设备显示器分开）中启动 VLC：
 
-    ```bash
-    scrcpy --video-source=camera --video-codec=h265 --camera-size=1920x1080 --record=file.mp4
-    ```
+```bash
+scrcpy --new-display=1920x1080 --start-app=org.videolan.vlc
+```
 
- - 捕获设备前置摄像头并将其作为网络摄像头在电脑上展示（在Linux上）：
+- 以 1920x1080 的 H.265 格式将设备摄像头（和麦克风）录制到 MP4
+文件中：
 
-    ```bash
-    scrcpy --video-source=camera --camera-size=1920x1080 --camera-facing=front --v4l2-sink=/dev/video2 --no-playback
-    ```
+```bash
+scrcpy --video-source=camera --video-codec=h265 --camera-size=1920x1080 --record=file.mp4
+```
 
- - 通过模拟物理键盘和鼠标控制设备（不使用镜像）（不需要USB调试）：
+- 捕获设备前置摄像头并将其作为电脑上的网络摄像头公开（在 Linux 上）：
 
-    ```bash
-    scrcpy --otg
-    ```
+```bash
+scrcpy --video-source=camera --camera-size=1920x1080 --camera-facing=front --v4l2-sink=/dev/video2 --no-playback
+```
 
- - 使用插入电脑的游戏手柄控制设备：
+- 通过模拟物理键盘和鼠标来控制设备而无需镜像（无需 USB 调试）：
 
-    ```bash
-    scrcpy --gamepad=uhid
-    scrcpy -G  # 简短版本
-    ```
+```bash
+scrcpy --otg
+```
 
+- 使用插入电脑的游戏手柄控制器来控制设备：
+
+```bash
+scrcpy --gamepad=uhid
+scrcpy -G # 简写
+```
 ## 用户文档
 
 该应用程序提供了很多功能和配置选项。它们记录在以下页面中：
@@ -138,7 +144,7 @@ java.lang.SecurityException: Injecting input events requires the caller (or the 
 ## 资源
 
  - [FAQ](FAQ.md)
- - [翻译][wiki]（不一定是最新的）
+ - [翻译](wiki)（不一定是最新的）
  - [编译说明](doc/build.md)
  - [开发者](doc/develop.md)
 
@@ -146,9 +152,9 @@ java.lang.SecurityException: Injecting input events requires the caller (or the 
 
 ## 文章
 
-- [介绍scrcpy][article-intro]
-- [Scrcpy现在可以无线工作][article-tcpip]
-- [Scrcpy 2.0，带音频][article-scrcpy2]
+- [介绍scrcpy](article-intro)
+- [Scrcpy现在可以无线工作](article-tcpip)
+- [Scrcpy 2.0，带音频](article-scrcpy2)
 
 [article-intro]: https://blog.rom1v.com/2018/03/introducing-scrcpy/
 [article-tcpip]: https://www.genymotion.com/blog/open-source-project-scrcpy-now-works-wirelessly/
@@ -169,9 +175,9 @@ java.lang.SecurityException: Injecting input events requires the caller (or the 
 
 ## 捐赠
 
-我是[@rom1v](https://github.com/rom1v)，scrcpy的作者和维护者。
+[@rom1v](https://github.com/rom1v)是scrcpy的作者和维护者。
 
-如果你喜欢这个应用程序，你可以[支持我的开源工作][donate]：
+如果你喜欢这个应用程序，你可以[支持`rom1v`的开源工作](donate)：
  - [GitHub Sponsors](https://github.com/sponsors/rom1v)
  - [Liberapay](https://liberapay.com/rom1v/)
  - [PayPal](https://paypal.me/rom2v)
@@ -181,7 +187,7 @@ java.lang.SecurityException: Injecting input events requires the caller (or the 
 ## 许可证
 
     版权所有 (C) 2018 Genymobile
-    版权所有 (C) 2018-2024 Romain Vimont
+    版权所有 (C) 2018-2025 Romain Vimont
 
     根据Apache许可证2.0版（“许可证”）授权；
     除非符合许可证，否则你不能使用这个文件。
