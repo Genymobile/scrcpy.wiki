@@ -164,7 +164,7 @@ scrcpy -G # 简写
 
 你可以为bug报告、功能请求或一般问题打开一个[issue]。
 
-对于bug报告，请先阅读[FAQ](FAQ.md)，你可能会立即找到问题的解决方案。
+对于bug报告，请先阅读[FAQ](https://github.com/Genymobile/scrcpy/wiki/FAQ.zh-Hans)，你可能会立即找到问题的解决方案。
 
 [issue]: https://github.com/Genymobile/scrcpy/issues
 
