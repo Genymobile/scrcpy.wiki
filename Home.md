@@ -16,7 +16,7 @@ The [README] is available in the following languages:
 - [Português Brasileiro (Brazilian Portuguese, `pt-BR`) - v1.24](README.pt-br)
 - [Español (Spanish, `sp`) - v1.21](README.sp)
 - [Turkish (Turkish, `tr`) - v1.18](README.tr)
-- [简体中文 (Simplified Chinese, `zh-CN`) - v3.1](https://github.com/Genymobile/scrcpy/wiki/README.zh%E2%80%90CN)
+- [简体中文 (Simplified Chinese, `zh-CN`) - v3.1](https://github.com/Genymobile/scrcpy/wiki/README.zh-CN)
 - [繁體中文 (Traditional Chinese, `zh-Hant`) - v1.15](README.zh-Hant)
 
 ### FAQ
@@ -27,5 +27,5 @@ The [FAQ] is available in the following languages:
 
  - [Italiano (Italiano, `it`) - v1.19](FAQ.it)
  - [한국어 (Korean, `ko`) - v1.11](FAQ.ko)
- - [简体中文 (Simplified Chinese, `zh-CN`) - v3.1](FAQ.zh-CN)
+ - [简体中文 (Simplified Chinese, `zh-CN`) - v3.1](https://github.com/Genymobile/scrcpy/wiki/FAQ.zh-CN)
  - [Português Brasileiro (Brazilian Portuguese, `pt-BR`) - v1.24](FAQ.pt-br.md)
