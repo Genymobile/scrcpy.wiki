@@ -29,13 +29,13 @@ This document will be updated frequently along with the original Readme file
 
 ## 요구사항
 
-안드로이드 장치는 최소 API 21 (Android 5.0) 을 필요로 합니다.
+기기는 최소 API 21 (Android 5.0)가 필요합니다.
 
-디바이스에 [adb debugging][enable-adb]이 가능한지 확인하십시오.
+기기에 [adb 디버깅][enable-adb]이 가능한지 확인하세요.
 
 [enable-adb]: https://developer.android.com/studio/command-line/adb.html#Enabling
 
-어떤 디바이스에서는, 키보드와 마우스를 사용하기 위해서 [추가 옵션][control] 이 필요하기도 합니다.
+어떤 기기에서는, 키보드와 마우스를 사용하기 위해 [추가 옵션][control] 이 필요하기도 합니다.
 
 [control]: https://github.com/Genymobile/scrcpy/issues/70#issuecomment-373286323
 
@@ -43,9 +43,9 @@ This document will be updated frequently along with the original Readme file
 ## 앱 설치하기
 
 
-### Linux (리눅스)
+### Linux
 
-리눅스 상에서는 보통 [어플을 직접 설치][BUILD] 해야합니다. 어렵지 않으므로 걱정하지 않아도 됩니다.
+리눅스 상에서는 보통 [직접 설치][BUILD] 해야합니다. 어렵지 않으니 걱정하지 않아셔도 됩니다.
 
 [BUILD]:https://github.com/Genymobile/scrcpy/blob/master/BUILD.md
 
@@ -66,7 +66,7 @@ Gentoo에서 ,[Ebuild] 가 가능합니다 : [`scrcpy/`][ebuild-link].
 [ebuild-link]: https://github.com/maggu2810/maggu2810-overlay/tree/master/app-mobilephone/scrcpy
 
 
-### Windows (윈도우)
+### Windows
 
 윈도우 상에서, 간단하게 설치하기 위해 종속성이 있는 사전 구축된 아카이브가 제공됩니다 (`adb` 포함) :
 해당 파일은 Readme원본 링크를 통해서 다운로드가 가능합니다.
@@ -78,7 +78,7 @@ Gentoo에서 ,[Ebuild] 가 가능합니다 : [`scrcpy/`][ebuild-link].
 [어플을 직접 설치][BUILD] 할 수도 있습니다.
 
 
-### macOS (맥 OS)
+### macOS
 
 이 어플리케이션은 아래 사항을 따라 설치한다면 [Homebrew] 에서도 사용 가능합니다 :
 
@@ -97,9 +97,8 @@ brew install --cask android-platform-tools
 [어플을 직접 설치][BUILD] 할 수도 있습니다.
 
 
-## 실행
-
-안드로이드 디바이스를 연결하고 실행하십시오:
+## 실행하기
+기기를 연결하고 이 명령어 을실행하세요:
 
 ```bash
 scrcpy
@@ -118,38 +117,38 @@ scrcpy --help
 
 ### 사이즈 재정의
 
-가끔씩 성능을 향상시키기위해 안드로이드 디바이스를 낮은 해상도에서 미러링하는 것이 유용할 때도 있습니다.
+가끔씩 성능을 향상시키기위해 기기를 낮은 해상도에서 미러링하는 것이 유용합니다.
 
-너비와 높이를 제한하기 위해 특정 값으로 지정할 수 있습니다 (e.g. 1024) :
+너비와 높이를 제한하기 위해 특정 값으로 지정할 수 있습니다 (예: 1024) :
 
 ```bash
 scrcpy --max-size 1024
-scrcpy -m 1024  # 축약 버전
+scrcpy -m 1024  
 ```
 
-이 외의 크기도 디바이스의 가로 세로 비율이 유지된 상태에서 계산됩니다.
-이러한 방식으로 디바이스 상에서 1920×1080 는 모니터 상에서1024×576로 미러링될 것 입니다.
+이 외의 크기도 기기의 가로 세로 비율이 유지된 상태에서 계산됩니다.
+이러한 방식으로 디바이스 상에서 1920×1080 는 모니터 상에서1024×576로 미러링됩니다.
 
 
 ### bit-rate 변경
 
-기본 bit-rate 는 8 Mbps입니다. 비디오 bit-rate 를 변경하기 위해선 다음과 같이 입력하십시오 (e.g. 2 Mbps로 변경):
+기본 bit-rate 는 8Mbps입니다. 비디오 bit-rate를 변경하기 위해선 다음과 같이 입력하세요.(예: 2Mbps):
 
 ```bash
 scrcpy --bit-rate 2M
-scrcpy -b 2M  # 축약 버전
+scrcpy -b 2M 
 ```
 
 ### 프레임 비율 제한
 
-안드로이드 버전 10이상의 디바이스에서는, 다음의 명령어로 캡쳐 화면의 프레임 비율을 제한할 수 있습니다:
+안드로이드 버전 10이상의 키에서는, 이 명령어로 캡쳐 화면의 프레임 비율을 제한할수 있습니다:
 
 ```bash
 scrcpy --max-fps 15
 ```
 
 
-### Crop (잘라내기)
+### 잘라내기
 
 디바이스 화면은 화면의 일부만 미러링하기 위해 잘라질 것입니다.
 
@@ -181,7 +180,7 @@ scrcpy -Nr file.mkv
 # 윈도우 상에서 Ctrl+C 는 정상정으로 종료되지 않을 수 있으므로, 디바이스 연결을 해제하십시오.
 ```
 
-"skipped frames" 은 모니터 화면에 보여지지 않았지만 녹화되었습니다 ( 성능 문제로 인해 ). 프레임은 디바이스 상에서 _타임 스탬프 ( 어느 시점에 데이터가 존재했다는 사실을 증명하기 위해 특정 위치에 시각을 표시 )_ 되었으므로, [packet delay
+"skipped frames" 은 모니터 화면에 보여지지 않았지만 녹화되었습니다 ( 성능 문제로 인해 ). 프레임은 기기 상에서 _타임 스탬프 ( 어느 시점에 데이터가 존재했다는 사실을 증명하기 위해 특정 위치에 시각을 표시 )_ 되었으므로, [packet delay
 variation] 은 녹화된 파일에 영향을 끼치지 않습니다.
 
 [packet delay variation]: https://en.wikipedia.org/wiki/Packet_delay_variation
@@ -190,13 +189,13 @@ variation] 은 녹화된 파일에 영향을 끼치지 않습니다.
 
 ### 무선연결
 
-_Scrcpy_ 장치와 정보를 주고받기 위해 `adb` 를 사용합니다.  `adb` 는 TCIP/IP 를 통해 디바이스와 [연결][connect] 할 수 있습니다 :
+_Scrcpy_ 기기와 정보를 주고받기 위해 `adb` 를 사용합니다.  `adb` 는 TCIP/IP 를 통해 기기스와 [연결][connect] 할 수 있습니다 :
 
 1. 컴퓨터와 디바이스를 동일한 Wi-Fi 에 연결합니다.
-2. 디바이스의 IP address 를 확인합니다 (설정 → 내 기기 → 상태 / 혹은 인터넷에 '내 IP'검색 시 확인 가능합니다. ).
-3. TCP/IP 를 통해 디바이스에서 adb 를 사용할 수 있게 합니다: `adb tcpip 5555`.
-4. 디바이스 연결을 해제합니다.
-5. adb 를 통해 디바이스에 연결을 합니다\: `adb connect DEVICE_IP:5555` _(`DEVICE_IP` 대신)_.
+2. 기기의 IP address를 확인합니다 (설정 → 내 기기 → 상태 / 혹은 인터넷에 '내 IP'검색 시 확인 가능합니다. ).
+3. TCP/IP를 통해 기기에서 adb 를 사용할 수 있게 합니다: `adb tcpip 5555`.
+4. 기기연결을 해제합니다.
+5. adb 를 통해 기기에 연결을 합니다\: `adb connect DEVICE_IP:5555` _(`DEVICE_IP` 대신)_.
 6. `scrcpy` 실행합니다.
 
 다음은 bit-rate 와 해상도를 줄이는데 유용합니다 :
@@ -224,7 +223,7 @@ _scrcpy_ 로 여러 디바이스를 연결해 사용할 수 있습니다.
 
 #### SSH tunnel
 
-떨어져 있는 디바이스와 연결하기 위해서는, 로컬 `adb` client와 떨어져 있는 `adb` 서버를 연결해야 합니다.  (디바이스와 클라이언트가 동일한 버전의 _adb_ protocol을 사용할 경우에 제공됩니다.):
+떨어져 있는 기기와 연결하기 위해서는, 로컬 `adb` client와 떨어져있는 `adb` 서버를 연결해야 합니다.  (기기와 클라이언트가 동일한 버전의 _adb_ protocol을 사용할 경우에 제공됩니다.):
 
 ```bash
 adb kill-server    # 5037의 로컬 local adb server를 중단
@@ -298,7 +297,7 @@ scrcpy -f  # short version
 
 ### 읽기 전용(Read-only)
 
-권한을 제한하기 위해서는 (디바이스와 관련된 모든 것: 입력 키, 마우스 이벤트 , 파일의 드래그 앤 드랍(drag&drop)):
+권한을 제한하기 위해서는 (디바이스와 관련된 모든 것: 입력 키, 마우스, 이벤트, 파일의 드래그&드롭(drag&drop)):
 
 ```bash
 scrcpy --no-control
@@ -335,7 +334,7 @@ scrcpy --render-expired-frames
 
 ### 화면에 터치 나타내기
 
-발표를 할 때, 물리적인 기기에 한 물리적 터치를 나타내는 것이 유용할 수 있습니다.
+미러를 할 때, 물리적인 기기에 한 물리적 터치를 나타내는 것이 유용할 수 있습니다.
 
 안드로이드 운영체제는 이런 기능을 _Developers options_에서 제공합니다.
 
@@ -346,7 +345,7 @@ scrcpy --show-touches
 scrcpy -t
 ```
 
-화면에 _물리적인 터치만_ 나타나는 것에 유의하세요 (손가락을 디바이스에 대는 행위).
+_물리적인 터치만_ 나타나는 것에 유의하세요.
 
 
 ### 입력 제어
@@ -414,8 +413,8 @@ _scrcpy_는 오디오를 직접 전달해주지 않습니다. [USBaudio] (Linux-
  | 실행내용                                |   단축키                       |   단축키 (macOS)
  | -------------------------------------- |:----------------------------- |:-----------------------------
  | 전체화면 모드로 전환                      | `Ctrl`+`f`                    | `Cmd`+`f`
- | window를 1:1비율로 전환하기(픽셀 맞춤)   | `Ctrl`+`g`                    | `Cmd`+`g`
- | 검은 공백 제거 위한 window 크기 조정  | `Ctrl`+`x` \| _Double-click¹_ | `Cmd`+`x`  \| _Double-click¹_
+ | 창을 1:1비율로 전환하기(픽셀 맞춤)   | `Ctrl`+`g`                    | `Cmd`+`g`
+ | 검은 공백 제거 창크기 조정  | `Ctrl`+`x` \| _Double-click¹_ | `Cmd`+`x`  \| _Double-click¹_
  |`HOME` 클릭                        | `Ctrl`+`h` \| _Middle-click_  | `Ctrl`+`h` \| _Middle-click_
  | `BACK` 클릭                      | `Ctrl`+`b` \| _Right-click²_  | `Cmd`+`b`  \| _Right-click²_
  | `APP_SWITCH` 클릭                 | `Ctrl`+`s`                    | `Cmd`+`s`
@@ -424,16 +423,16 @@ _scrcpy_는 오디오를 직접 전달해주지 않습니다. [USBaudio] (Linux-
  | `VOLUME_DOWN` 클릭                | `Ctrl`+`↓` _(down)_           | `Cmd`+`↓` _(down)_
  | `POWER` 클릭                      | `Ctrl`+`p`                    | `Cmd`+`p`
  | 전원 켜기                               | _Right-click²_                | _Right-click²_
- | 미러링 중 디바이스 화면 끄기    | `Ctrl`+`o`                    | `Cmd`+`o`
- | 알림 패널 늘리기               | `Ctrl`+`n`                    | `Cmd`+`n`
+ | 미러링 중 기기화면 끄기    | `Ctrl`+`o`                    | `Cmd`+`o`
+ | 알림 패널 열기               | `Ctrl`+`n`                    | `Cmd`+`n`
  | 알림 패널 닫기            | `Ctrl`+`Shift`+`n`            | `Cmd`+`Shift`+`n`
- | 디바이스의 clipboard 컴퓨터로 복사하기      | `Ctrl`+`c`                    | `Cmd`+`c`
- | 컴퓨터의 clipboard 디바이스에 붙여넣기     | `Ctrl`+`v`                    | `Cmd`+`v`
- | Copy computer clipboard to device      | `Ctrl`+`Shift`+`v`            | `Cmd`+`Shift`+`v`
- | Enable/disable FPS counter (on stdout) | `Ctrl`+`i`                    | `Cmd`+`i`
+ | 기기의 클립보드를 컴퓨터로 복사하기      | `Ctrl`+`c`                    | `Cmd`+`c`
+ | 컴퓨터의 클립보드 기기에 붙여넣기     | `Ctrl`+`v`                    | `Cmd`+`v`
+ | 컴퓨터 클립보드 내용을 기기에 복사      | `Ctrl`+`Shift`+`v`            | `Cmd`+`Shift`+`v`
+ | 활성화/비활성화 fps 표시 (on stdout) | `Ctrl`+`i`                    | `Cmd`+`i`
 
-_¹검은 공백을 제거하기 위해서는 그 부분을 더블 클릭하세요_
-_²화면이 꺼진 상태에서 우클릭 시 다시 켜지며, 그 외의 상태에서는 뒤로 돌아갑니다.
+_¹검은 공백을 제거할려면 그 부분을 더블클릭하세요._
+_²화면이 꺼진 상태에서 우클릭시 다시 켜지며, 그 외의 상태에서는 뒤로 돌아갑니다.
 
 ## 맞춤 경로 (custom path)
 
@@ -442,36 +441,37 @@ _²화면이 꺼진 상태에서 우클릭 시 다시 켜지며, 그 외의 상�
 
     ADB=/path/to/adb scrcpy
 
-`scrcpy-server.jar`파일의 경로에 오버라이드 하기 위해서는, 그것의 경로를 `SCRCPY_SERVER_PATH`에 저장하세요.
+`scrcpy-server.jar`파일의 경로에 오버라이드 경로를 `SCRCPY_SERVER_PATH`에 저장하세요.
 
 [useful]: https://github.com/Genymobile/scrcpy/issues/278#issuecomment-429330345
 
 
-## _scrcpy_ 인 이유?
+## 왜 _scrcpy_인가요?
 
-한 동료가 [gnirehtet]와 같이 발음하기 어려운 이름을 찾을 수 있는지 도발했습니다.
+어떤 한 동료가 [gnirehtet]와 같이 발음하기 어려운 이름을 찾을 수 있는지 도발했습니다.
 
 [`strcpy`] 는 **str**ing을 copy하고; `scrcpy`는 **scr**een을 copy합니다.
+(이해가 안감)
 
 [gnirehtet]: https://github.com/Genymobile/gnirehtet
 [`strcpy`]: http://man7.org/linux/man-pages/man3/strcpy.3.html
 
 
 
-## 빌드하는 방법?
+## 빌드방법?
 
 [BUILD]을 참고하세요.
 
 [BUILD]: https://github.com/Genymobile/scrcpy/blob/master/BUILD.md
 
-## 흔한 issue
+## 이슈
 
 [FAQ]을 참고하세요.
 
 [FAQ]: https://github.com/Genymobile/scrcpy/blob/master/FAQ.md
 
 
-## 개발자들
+## 개발자
 
 [developers page][DEVELOP]를 참고하세요.
 
