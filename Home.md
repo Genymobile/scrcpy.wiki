@@ -16,7 +16,7 @@ The [README] is available in the following languages:
 - [繁體中文 (Traditional Chinese, `zh-Hant`) - v1.15](README.zh-Hant)
 
 ### FAQ
-@@ -27,5 +27,5 @@ The [FAQ] is available in the following languages:
+The [FAQ] is available in the following languages:
 
  - [Italiano (Italiano, `it`) - v1.19](FAQ.it)
  - [한국어 (Korean, `ko`) - v1.11](FAQ.ko)
