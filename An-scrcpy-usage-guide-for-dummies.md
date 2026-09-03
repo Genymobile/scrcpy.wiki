@@ -16,8 +16,6 @@ gemini 3.1 pro ai was used
 
 ## tip 2 :  using scrcpy over wifi/hotspot ( very useful for android tv as well ) 
 
- 
-```
 1. activate adb over tcp/ip
 connect phone via usb and accept prompts. 
 
@@ -41,7 +39,6 @@ $ scrcpy --no-audio --no-video --mouse=uhid --max-fps=40 # is a good start for a
 5. shortcut (skip steps 1-4)
 if you know your ip and adb over tcp/ip is active, run in one command:
 $ scrcpy --tcpip=<your_android_ip>:5555 --max-fps=40 --no-mouse-hover --no-audio -w
-```
 
 
 
