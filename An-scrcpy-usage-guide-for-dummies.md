@@ -20,10 +20,11 @@ ai was used
     2. get your ip address  
     `$ adb shell ip route`  
     example output: "blah blah blah ... src 10.144.13.148". the ip is 10.144.13.148. note it and unplug phone.  
-
+    (if using hotspot, on windows run `ipconfig`. your phone ip is the default gateway ipv4. on linux its `ifconifg` )
+    
     3. connect adb wirelessly  
     `$ adb connect <your_android_ip>:5555`  
-    (if using windows + hotspot, run ipconfig. your phone ip is the default gateway ipv4.)
+    
 
     4. run scrcpy  
     `$ scrcpy --max-fps=30 --no-mouse-hover --no-audio -w`  
