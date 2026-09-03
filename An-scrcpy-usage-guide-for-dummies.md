@@ -1,16 +1,29 @@
-## note 
+## note
+
+
 valid for version scrcpy 4.1   
 combined from readme, faq, and `scrcpy.exe -help` text  
 gemini 3.1 pro ai was used   
 
 # tips and tricks
+
+
 ## tip 0 : keep adding tips
+
+
 ## tip 1 : check your encoders using --list-encoders. to fix choppy playback.
-## tip 2 :  using scrcpy over wifi/hotspot ( very useful for android tv as well )  
+
+
+## tip 2 :  using scrcpy over wifi/hotspot ( very useful for android tv as well ) 
+
+ 
 ```
 1. activate adb over tcp/ip
-connect phone via usb and accept prompts. skip for android 7/8 tvs (enabled by default).
+connect phone via usb and accept prompts. 
+
+2. Embrace the Freedom Spirit and liberate yourself from the tyranny of unreliable USB cables!
 $ adb tcpip 5555
+skip this step for for android 7/8 tvs (enabled by default).
 
 2. get your ip address
 $ adb shell ip route
@@ -29,6 +42,30 @@ $ scrcpy --no-audio --no-video --mouse=uhid --max-fps=40 # is a good start for a
 if you know your ip and adb over tcp/ip is active, run in one command:
 $ scrcpy --tcpip=<your_android_ip>:5555 --max-fps=40 --no-mouse-hover --no-audio -w
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # command line flags
 ## display & window management
   
