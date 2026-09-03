@@ -1,8 +1,32 @@
 ## note 
 
-valid for version scrcpy **4.1**   
+valid for version scrcpy 4.1  
 combined from readme, faq, and scrcpy.exe help text  
 gemini 3.1 pro AI was used   
+## tip 0 : keep adding tips.  
+
+
+## tip 1 :  using scrcpy over wifi/hotspot ( very useful for android tv as well )  
+```
+1. Activate ADB over TCP/IP
+Connect phone via USB and accept prompts. Skip for Android 7/8 TVs (enabled by default).
+$ adb tcpip 5555
+
+2. Get your IP address
+$ adb shell ip route
+Example output: "... src 10.144.13.148". The IP is 10.144.13.148. Note it and unplug phone.
+
+3. Connect ADB wirelessly
+$ adb connect <your_android_ip>:5555
+(If using Windows + Hotspot, run ipconfig. Your phone IP is the Default Gateway IPv4.)
+
+4. Run scrcpy
+$ scrcpy --max-fps=40 --no-mouse-hover --no-audio -w
+
+5. Shortcut (Skip steps 1-4)
+If you know your IP and ADB over TCP/IP is active, run in one command:
+$ scrcpy --tcpip=<your_android_ip>:5555 --max-fps=40 --no-mouse-hover --no-audio -w
+```
 
 ## Display & Window Management
   
