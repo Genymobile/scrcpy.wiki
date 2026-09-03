@@ -6,7 +6,7 @@
 0. scrcpy command line flags are case sensitive !
 1. useful flags for beginners. ( the flags list is too long )  
     
-    `-S --max-fps=30 --no-audio --no-video --keep-active --mouse=uhid --start-app=com.android.vending` 
+    `-S --max-fps=30 --no-audio --no-video --keep-active --mouse=uhid --start-app=com.android.vending`   
 description of above flags in order : 
     - turn phone's screen off ONLY
     - limit fps ( save battery and prevent heating ) 
