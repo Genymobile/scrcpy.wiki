@@ -2,11 +2,20 @@ valid for scrcpy 4.1
 combined from readme, faq, and scrcpy.exe -help text  
 ai was used
 
-# tips and tricks
+# tips
 
 0. keep adding tips
-
-1. check your encoders using --list-encoders. to fix choppy playback.
+0. scrcpy command line flags are case sensitive !
+1. useful flags for beginners. ( the flags list is too long )  
+    
+    `-S --max-fps=30 --no-audio --no-video --keep-active --mouse=uhid` --start-app=com.android.vending  
+description of above flags in order : 
+    - turn phone's screen off ONLY
+    - limit fps ( save battery and prevent heating ) 
+    - who needs audio and video anyways ? [who needs it anyways ](https://youtu.be/Ud3psboXIoo?t=5) ? 
+    - prevent scrcpy blanking out ( due to sleep )  
+    - make scrcpy capture your mouse ( like a fps game ) and then show a mouse cursor on android.
+    - start app google play store ( you can then search any app and start it from play store )
 
 2. using scrcpy over wifi/hotspot ( very useful for android tv as well )  
 
@@ -27,13 +36,12 @@ ai was used
     
 
     4. run scrcpy  
-    `$ scrcpy --max-fps=30 --no-mouse-hover --no-audio -w`  
-    technologia : you can run various apps on android tv , use `adb --install -g c:\users\myewaste\downloads\anyapp.apk` , and mouse click works in it.  
-    `$ scrcpy --no-audio --no-video --mouse=uhid --max-fps=40` is a good start for android tv.  
+    `$ scrcpy`  
+    technologia : you can run various apps on android tv , use `adb --install -g c:\users\myewaste\downloads\anyapp.apk` , and mouse click works in it.   
 
     5. shortcut (skip steps 1-4)  
     if you know your ip and adb over tcp/ip is active, run in one command:  
-    `$ scrcpy --tcpip=<your_android_ip>:5555 --max-fps=40 --no-mouse-hover --no-audio -w`  
+    `$ scrcpy --tcpip=<your_android_ip>:5555`  
 
 # command line flags
 
