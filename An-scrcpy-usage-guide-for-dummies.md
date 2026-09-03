@@ -1,7 +1,6 @@
 ## note 
-
-valid for version scrcpy 4.1  
-combined from readme, faq, and scrcpy.exe help text  
+valid for version scrcpy 4.1   
+combined from readme, faq, and `scrcpy.exe -help` text  
 gemini 3.1 pro ai was used   
 
 # tips and tricks
