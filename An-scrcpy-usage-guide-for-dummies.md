@@ -14,7 +14,7 @@ $ adb tcpip 5555
 
 2. get your ip address
 $ adb shell ip route
-example output: "... src 10.144.13.148". the ip is 10.144.13.148. note it and unplug phone.
+example output: "blah blah blah ... src 10.144.13.148". the ip is 10.144.13.148. note it and unplug phone.
 
 3. connect adb wirelessly
 $ adb connect <your_android_ip>:5555
