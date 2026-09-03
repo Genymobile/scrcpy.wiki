@@ -1,3 +1,9 @@
+## note 
+
+valid for version scrcpy **4.1**   
+combined from readme, faq, and scrcpy.exe help text  
+gemini 3.1 pro AI was used   
+
 ## Display & Window Management
   
 `--always-on-top`: Make scrcpy window always on top (above other windows).  
