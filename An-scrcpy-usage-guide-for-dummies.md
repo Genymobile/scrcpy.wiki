@@ -42,181 +42,451 @@ description of above flags in order :
     if you know your ip and adb over tcp/ip is active, run in one command:  
     `$ scrcpy --tcpip=<your_android_ip>:5555`  
 # Command Line Flags
+# Command Line Flags (Combined Table)
 
-### Display & Window Management
-
-| Flag | Description |
-|---|---|
-| `--always-on-top` | Make scrcpy window always on top (above other windows). |
-| `--background-color=<hexcolor>` | Set the background color, encoded as hexadecimal color code (e.g., #222 or 234567). Default is dark gray. |
-| `--crop=<width:height:x:y>` | Crop the device screen on the server based on the device's natural orientation. |
-| `--disable-screensaver` | Disable the computer's screensaver while scrcpy is running. |
-| `--display-id=<id>` | Specify the device display ID to mirror. Default is 0. |
-| `--display-ime-policy=<value>` | Set the policy for the IME (Input Method Editor). Options: local, fallback, hide. |
-| `--display-orientation=<value>` | Set the initial display orientation. Options: 0, 90, 180, 270, flip0, flip90, flip180, flip270. Default is 0. |
-| `-f`, `--fullscreen` | Start in fullscreen. |
-| `-x`, `--flex-display` | Continuously resize the virtual display to match the client window. |
-| `--new-display[=<width>x<height>[/<dpi>]]` | Create a new virtual display with the specified resolution and density. If omitted, defaults to main display dimensions. |
-| `--no-vd-destroy-content` | Prevent running apps from closing when a virtual display is removed; apps are migrated back to the main display. |
-| `--no-vd-system-decorations` | Disable virtual display system decorations flag. |
-| `--no-window` | Disable scrcpy window entirely. Implies `--no-video-playback`. |
-| `--no-window-aspect-ratio-lock` | Disable window aspect ratio lock, allowing free resizing with borders. |
-| `--render-driver=<name>` | Request SDL to use a specific render driver (direct3d, opengl, opengles2, opengles, metal, software). |
-| `--render-fit=<mode>` | Configure how rendering fits the window (letterbox, stretched, unscaled). Default is letterbox unless `--flex-display` is used. |
-| `--window-borderless` | Disable window decorations (display a borderless window). |
-| `--window-title=<text>` | Set a custom window title. |
-| `--window-x=<value>`, `--window-y=<value>` | Set the initial window position. Default is auto. |
-| `--window-width=<value>`, `--window-height=<value>` | Set the initial window dimensions. Default is 0 (automatic). |
-
-### Video & Codecs
-
-| Flag | Description |
-|---|---|
-| `--angle=<degrees>` | Rotate the video content by a custom angle, in degrees (clockwise). |
-| `-b`, `--video-bit-rate=<value>` | Encode the video at the given bit rate (e.g., 8M for 8000000 bits/s). Default is 8M. |
-| `--capture-orientation=<value>` | Set the capture video orientation (0, 90, 180, 270, and flips). Prefix with @ to lock to natural or initial orientation. |
-| `--ignore-video-encoder-constraints` | Bypass reported video encoder size and alignment limits if the device reports incorrect capabilities. |
-| `--list-encoders` | List video and audio encoders available on the device. |
-| `-m`, `--max-size=<value>` | Limit both width and height of the video, preserving aspect ratio. Default is 0 (unlimited). |
-| `--max-fps=<value>` | Limit the frame rate of screen capture. |
-| `--min-size-alignment=<alignment>` | Configure the minimum video size alignment (power-of-2 values: 1, 2, 4, 8, 16). Default is 1. |
-| `--no-downsize-on-error` | Disable automatic retry with a lower definition on MediaCodec errors. |
-| `--no-mipmaps` | Disable mipmap generation used for downscaling quality in OpenGL. |
-| `--no-video` | Disable video forwarding entirely. |
-| `--no-video-playback` | Disable video playback on the computer. |
-| `-N`, `--no-playback` | Disable both video and audio playback on the computer. |
-| `--v4l2-sink=<dev>` | Output to v4l2loopback device (Linux only). |
-| `--v4l2-buffer=<ms>` | Add a buffering delay before pushing V4L2 frames (Linux only). |
-| `--video-buffer=<ms>` | Add a buffering delay before displaying video frames to compensate for jitter. Default is 0. |
-| `--video-codec=<name>` | Select a video codec (h264, h265, av1, vp8, vp9). Default is h264. |
-| `--video-codec-options=<key[:type]=value[,...]>` | Set a list of options for the device video encoder. |
-| `--video-encoder=<name>` | Use a specific MediaCodec video encoder. |
-| `--video-source=<source>` | Select the video source (display or camera). Default is display. |
-
-### Audio Settings
-
-| Flag | Description |
-|---|---|
-| `--audio-bit-rate=<value>` | Encode audio at the given bit rate. Default is 128K. |
-| `--audio-buffer=<ms>` | Configure the audio buffering delay. Default is 50ms. |
-| `--audio-codec=<name>` | Select an audio codec (opus, aac, flac, raw). Default is opus. |
-| `--audio-codec-options=<key[:type]=value[,...]>` | Set a list of options for the device audio encoder. |
-| `--audio-dup` | Duplicate audio (capture and keep playing on the device). Only available with `--audio-source=playback`. |
-| `--audio-encoder=<name>` | Use a specific MediaCodec audio encoder. |
-| `--audio-source=<source>` | Select the audio input channel (output, playback, mic, mic-unprocessed, mic-camcorder, mic-voice-recognition, mic-voice-communication, voice-call, voice-call-uplink, voice-call-downlink, voice-performance). Default is output. |
-| `--audio-output-buffer=<ms>` | Configure the size of the SDL audio output buffer. Default is 10ms. |
-| `--no-audio` | Disable audio forwarding. |
-| `--no-audio-playback` | Disable audio playback on the computer. |
-| `--require-audio` | Force scrcpy to fail if audio is enabled but does not work. |
-
-### Camera Controls
-
-| Flag | Description |
-|---|---|
-| `--camera-ar=<ar>` | Select the camera size by its aspect ratio (sensor, `<num>:<den>`, or `<value>`). |
-| `--camera-facing=<facing>` | Select device camera by facing direction (front, back, external). |
-| `--camera-fps=<value>` | Specify the camera capture frame rate. |
-| `--camera-high-speed` | Enable high-speed camera capture mode. |
-| `--camera-id=<id>` | Specify the device camera ID to mirror. |
-| `--camera-size=<width>x<height>` | Specify an explicit camera capture size. |
-| `--camera-torch` | Turn on the camera torch immediately upon startup. |
-| `--camera-zoom=<zoom>` | Specify the initial camera zoom level. |
-| `--list-cameras` | List all accessible device cameras and configurations. |
-| `--list-camera-sizes` | List the valid camera capture sizes. |
-
-### Input & Device Control
-
-| Flag | Description |
-|---|---|
-| `-G`, `--gamepad=<mode>` | Select how to send gamepad inputs (disabled, uhid, aoa). *Note: `-G` is an alias for `--gamepad=uhid` (or aoa if OTG).* |
-| `-K`, `--keyboard=<mode>` | Select how to send keyboard inputs (disabled, sdk, uhid, aoa). *Note: `-K` is an alias for `--keyboard=uhid` (or aoa).* |
-| `-M`, `--mouse=<mode>` | Select how to send mouse inputs (disabled, sdk, uhid, aoa). *Note: `-M` is an alias for `--mouse=uhid` (or aoa).* |
-| `--mouse-bind=<xxxx[:xxxx]>` | Configure bindings of secondary clicks (right, middle, 4th, 5th). |
-| `-n`, `--no-control` | Disable all device control (run in read-only/view-only mode). |
-| `--keep-active` | Periodically signal user activity to prevent the device from sleeping. |
-| `-w`, `--stay-awake` | Keep the device awake while scrcpy is running and plugged in. |
-| `--screen-off-timeout=<seconds>` | Set the screen off timeout while scrcpy is running. |
-| `--power-off-on-close` | Turn the device screen off when closing scrcpy. |
-| `-S`, `--turn-screen-off` | Turn the device screen off immediately upon connection. |
-| `--no-power-on` | Do not power on the device on start. |
-| `--legacy-paste` | Inject computer clipboard text as a sequence of key events on Ctrl+V. |
-| `--no-clipboard-autosync` | Disable automatic synchronization of clipboard data. |
-| `--no-key-repeat` | Do not forward repeated key events when a key is held down. |
-| `--no-mouse-hover` | Do not forward mouse hover events (motion without clicks). |
-| `--otg` | Run in OTG mode to simulate physical keyboard and mouse via USB, without adb or mirroring. |
-| `--prefer-text` | Inject alpha characters and space as text events instead of key events. |
-| `--raw-key-events` | Inject key events for all input keys, ignoring text events. |
-| `--shortcut-mod=<key>` | Specify the modifiers to use for scrcpy shortcuts (e.g., lctrl, lalt, lsuper). Default is lalt,lsuper. |
-| `-t`, `--show-touches` | Enable "show touches" on start (physical touches only). |
-
-### App Launching & Recording
-
-| Flag | Description |
-|---|---|
-| `--list-apps` | List applications installed on the target device. |
-| `--list-displays` | List device displays. |
-| `--start-app=<name>` | Start an Android app by its package name upon connection. Use `?` for partial matches and `+` to force-stop before starting. |
-| `-r`, `--record=<file.mp4>` | Record screen to a file. |
-| `--record-format=<format>` | Force recording format (mp4, mkv, m4a, mka, opus, aac, flac, wav). |
-| `--record-orientation=<value>` | Set the record orientation (0, 90, 180, 270). Default is 0. |
-| `--time-limit=<seconds>` | Set the maximum mirroring time, in seconds. |
-
-### Connection & System Options
-
-| Flag | Description |
-|---|---|
-| `-d`, `--select-usb` | Use USB device if multiple devices are connected. |
-| `-e`, `--select-tcpip` | Use TCP/IP device if multiple devices are connected. |
-| `-s`, `--serial=<serial>` | Connect to a specific device by its serial number. |
-| `--tcpip[=[+]ip[:port]]` | Configure and connect the device over TCP/IP. |
-| `--force-adb-forward` | Do not attempt to use "adb reverse" to connect to the device. |
-| `--kill-adb-on-close` | Kill adb when scrcpy terminates. |
-| `--no-cleanup` | Disable restoring the device state (touches, stay awake, power mode) on exit. |
-| `--no-terminal-title` | Disable terminal title updates. |
-| `-p`, `--port=<port[:port]>` | Set the TCP port (range) used by the client to listen. Default is 27183:27199. |
-| `--pause-on-exit[=mode]` | Configure terminal pause on exit (true, false, if-error) to read error messages. |
-| `--push-target=<path>` | Set the target directory for pushing files by drag & drop. Default is `/sdcard/Download/`. |
-| `--tunnel-host=<ip>`, `--tunnel-port=<port>` | Set the IP/port of the adb tunnel to reach the scrcpy server. Automatically enables `--force-adb-forward`. |
-| `-v`, `--version` | Print the version of scrcpy. |
-| `-V`, `--verbosity=<value>` | Set the log level (verbose, debug, info, warn, error). Default is info. |
-| `--print-fps` | Start FPS counter to print framerate logs to the console. |  
-
-# keyboard shortcuts
-
-(note: mod is by default left-alt or left-super)
-
-| Shortcut | Action |
-|---|---|
-| mod+q | quit |
-| mod+f / f11 | switch fullscreen mode |
-| mod+left / mod+right | rotate display left / right |
-| mod+shift+left / mod+shift+right | flip display horizontally |
-| mod+shift+up / mod+shift+down | flip display vertically |
-| mod+z / mod+shift+z | pause / unpause display |
-| mod+shift+r | reset video capture/encoding |
-| mod+g | resize window to 1:1 (pixel-perfect) |
-| mod+w / double-click black borders | resize window to remove black borders |
-| mod+h / middle-click | click home |
-| mod+b / mod+backspace / right-click (screen on) | click back |
-| mod+s / 4th-click | click app_switch |
-| mod+m | click menu |
-| mod+up / mod+down | volume up / down |
-| mod+p | click power (turn screen on/off) |
-| right-click (screen off) | power on |
-| mod+o / mod+shift+o | turn device screen off (keep mirroring) / turn on |
-| mod+r | rotate device screen |
-| mod+n / 5th-click | expand notification panel |
-| mod+shift+n | collapse notification panel |
-| mod+c / mod+x / mod+v | copy / cut / paste device clipboard |
-| mod+shift+v | inject computer clipboard text as a sequence of key events |
-| mod+k | open keyboard settings on the device |
-| mod+i | enable/disable fps counter in logs |
-| ctrl+click-and-move | pinch-to-zoom and rotate |
-| shift+click-and-move | tilt vertically |
-| ctrl+shift+click-and-move | tilt horizontally |
-| drag & drop apk / file | install apk or push file to device |
-| mod+t / mod+shift+t | turn on / off camera torch |
-| mod+up / mod+down | zoom camera in / out |
+<table>
+  <thead>
+    <tr>
+      <th>Flag</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th colspan="2" align="center"><strong>Display & Window Management</strong></th>
+    </tr>
+    <tr>
+      <td>`--always-on-top`</td>
+      <td>Make scrcpy window always on top (above other windows).</td>
+    </tr>
+    <tr>
+      <td>`--background-color=<hexcolor>`</td>
+      <td>Set the background color, encoded as hexadecimal color code (e.g., #222 or 234567). Default is dark gray.</td>
+    </tr>
+    <tr>
+      <td>`--crop=<width:height:x:y>`</td>
+      <td>Crop the device screen on the server based on the device's natural orientation.</td>
+    </tr>
+    <tr>
+      <td>`--disable-screensaver`</td>
+      <td>Disable the computer's screensaver while scrcpy is running.</td>
+    </tr>
+    <tr>
+      <td>`--display-id=<id>`</td>
+      <td>Specify the device display ID to mirror. Default is 0.</td>
+    </tr>
+    <tr>
+      <td>`--display-ime-policy=<value>`</td>
+      <td>Set the policy for the IME (Input Method Editor). Options: local, fallback, hide.</td>
+    </tr>
+    <tr>
+      <td>`--display-orientation=<value>`</td>
+      <td>Set the initial display orientation. Options: 0, 90, 180, 270, flip0, flip90, flip180, flip270. Default is 0.</td>
+    </tr>
+    <tr>
+      <td>`-f`, `--fullscreen`</td>
+      <td>Start in fullscreen.</td>
+    </tr>
+    <tr>
+      <td>`-x`, `--flex-display`</td>
+      <td>Continuously resize the virtual display to match the client window.</td>
+    </tr>
+    <tr>
+      <td>`--new-display[=<width>x<height>[/<dpi>]]`</td>
+      <td>Create a new virtual display with the specified resolution and density. If omitted, defaults to main display dimensions.</td>
+    </tr>
+    <tr>
+      <td>`--no-vd-destroy-content`</td>
+      <td>Prevent running apps from closing when a virtual display is removed; apps are migrated back to the main display.</td>
+    </tr>
+    <tr>
+      <td>`--no-vd-system-decorations`</td>
+      <td>Disable virtual display system decorations flag.</td>
+    </tr>
+    <tr>
+      <td>`--no-window`</td>
+      <td>Disable scrcpy window entirely. Implies `--no-video-playback`.</td>
+    </tr>
+    <tr>
+      <td>`--no-window-aspect-ratio-lock`</td>
+      <td>Disable window aspect ratio lock, allowing free resizing with borders.</td>
+    </tr>
+    <tr>
+      <td>`--render-driver=<name>`</td>
+      <td>Request SDL to use a specific render driver (direct3d, opengl, opengles2, opengles, metal, software).</td>
+    </tr>
+    <tr>
+      <td>`--render-fit=<mode>`</td>
+      <td>Configure how rendering fits the window (letterbox, stretched, unscaled). Default is letterbox unless `--flex-display` is used.</td>
+    </tr>
+    <tr>
+      <td>`--window-borderless`</td>
+      <td>Disable window decorations (display a borderless window).</td>
+    </tr>
+    <tr>
+      <td>`--window-title=<text>`</td>
+      <td>Set a custom window title.</td>
+    </tr>
+    <tr>
+      <td>`--window-x=<value>`, `--window-y=<value>`</td>
+      <td>Set the initial window position. Default is auto.</td>
+    </tr>
+    <tr>
+      <td>`--window-width=<value>`, `--window-height=<value>`</td>
+      <td>Set the initial window dimensions. Default is 0 (automatic).</td>
+    </tr>
+    <tr>
+      <th colspan="2" align="center"><strong>Video & Codecs</strong></th>
+    </tr>
+    <tr>
+      <td>`--angle=<degrees>`</td>
+      <td>Rotate the video content by a custom angle, in degrees (clockwise).</td>
+    </tr>
+    <tr>
+      <td>`-b`, `--video-bit-rate=<value>`</td>
+      <td>Encode the video at the given bit rate (e.g., 8M for 8000000 bits/s). Default is 8M.</td>
+    </tr>
+    <tr>
+      <td>`--capture-orientation=<value>`</td>
+      <td>Set the capture video orientation (0, 90, 180, 270, and flips). Prefix with @ to lock to natural or initial orientation.</td>
+    </tr>
+    <tr>
+      <td>`--ignore-video-encoder-constraints`</td>
+      <td>Bypass reported video encoder size and alignment limits if the device reports incorrect capabilities.</td>
+    </tr>
+    <tr>
+      <td>`--list-encoders`</td>
+      <td>List video and audio encoders available on the device.</td>
+    </tr>
+    <tr>
+      <td>`-m`, `--max-size=<value>`</td>
+      <td>Limit both width and height of the video, preserving aspect ratio. Default is 0 (unlimited).</td>
+    </tr>
+    <tr>
+      <td>`--max-fps=<value>`</td>
+      <td>Limit the frame rate of screen capture.</td>
+    </tr>
+    <tr>
+      <td>`--min-size-alignment=<alignment>`</td>
+      <td>Configure the minimum video size alignment (power-of-2 values: 1, 2, 4, 8, 16). Default is 1.</td>
+    </tr>
+    <tr>
+      <td>`--no-downsize-on-error`</td>
+      <td>Disable automatic retry with a lower definition on MediaCodec errors.</td>
+    </tr>
+    <tr>
+      <td>`--no-mipmaps`</td>
+      <td>Disable mipmap generation used for downscaling quality in OpenGL.</td>
+    </tr>
+    <tr>
+      <td>`--no-video`</td>
+      <td>Disable video forwarding entirely.</td>
+    </tr>
+    <tr>
+      <td>`--no-video-playback`</td>
+      <td>Disable video playback on the computer.</td>
+    </tr>
+    <tr>
+      <td>`-N`, `--no-playback`</td>
+      <td>Disable both video and audio playback on the computer.</td>
+    </tr>
+    <tr>
+      <td>`--v4l2-sink=<dev>`</td>
+      <td>Output to v4l2loopback device (Linux only).</td>
+    </tr>
+    <tr>
+      <td>`--v4l2-buffer=<ms>`</td>
+      <td>Add a buffering delay before pushing V4L2 frames (Linux only).</td>
+    </tr>
+    <tr>
+      <td>`--video-buffer=<ms>`</td>
+      <td>Add a buffering delay before displaying video frames to compensate for jitter. Default is 0.</td>
+    </tr>
+    <tr>
+      <td>`--video-codec=<name>`</td>
+      <td>Select a video codec (h264, h265, av1, vp8, vp9). Default is h264.</td>
+    </tr>
+    <tr>
+      <td>`--video-codec-options=<key[:type]=value[,...]>`</td>
+      <td>Set a list of options for the device video encoder.</td>
+    </tr>
+    <tr>
+      <td>`--video-encoder=<name>`</td>
+      <td>Use a specific MediaCodec video encoder.</td>
+    </tr>
+    <tr>
+      <td>`--video-source=<source>`</td>
+      <td>Select the video source (display or camera). Default is display.</td>
+    </tr>
+    <tr>
+      <th colspan="2" align="center"><strong>Audio Settings</strong></th>
+    </tr>
+    <tr>
+      <td>`--audio-bit-rate=<value>`</td>
+      <td>Encode audio at the given bit rate. Default is 128K.</td>
+    </tr>
+    <tr>
+      <td>`--audio-buffer=<ms>`</td>
+      <td>Configure the audio buffering delay. Default is 50ms.</td>
+    </tr>
+    <tr>
+      <td>`--audio-codec=<name>`</td>
+      <td>Select an audio codec (opus, aac, flac, raw). Default is opus.</td>
+    </tr>
+    <tr>
+      <td>`--audio-codec-options=<key[:type]=value[,...]>`</td>
+      <td>Set a list of options for the device audio encoder.</td>
+    </tr>
+    <tr>
+      <td>`--audio-dup`</td>
+      <td>Duplicate audio (capture and keep playing on the device). Only available with `--audio-source=playback`.</td>
+    </tr>
+    <tr>
+      <td>`--audio-encoder=<name>`</td>
+      <td>Use a specific MediaCodec audio encoder.</td>
+    </tr>
+    <tr>
+      <td>`--audio-source=<source>`</td>
+      <td>Select the audio input channel (output, playback, mic, mic-unprocessed, mic-camcorder, mic-voice-recognition, mic-voice-communication, voice-call, voice-call-uplink, voice-call-downlink, voice-performance). Default is output.</td>
+    </tr>
+    <tr>
+      <td>`--audio-output-buffer=<ms>`</td>
+      <td>Configure the size of the SDL audio output buffer. Default is 10ms.</td>
+    </tr>
+    <tr>
+      <td>`--no-audio`</td>
+      <td>Disable audio forwarding.</td>
+    </tr>
+    <tr>
+      <td>`--no-audio-playback`</td>
+      <td>Disable audio playback on the computer.</td>
+    </tr>
+    <tr>
+      <td>`--require-audio`</td>
+      <td>Force scrcpy to fail if audio is enabled but does not work.</td>
+    </tr>
+    <tr>
+      <th colspan="2" align="center"><strong>Camera Controls</strong></th>
+    </tr>
+    <tr>
+      <td>`--camera-ar=<ar>`</td>
+      <td>Select the camera size by its aspect ratio (sensor, `<num>:<den>`, or `<value>`).</td>
+    </tr>
+    <tr>
+      <td>`--camera-facing=<facing>`</td>
+      <td>Select device camera by facing direction (front, back, external).</td>
+    </tr>
+    <tr>
+      <td>`--camera-fps=<value>`</td>
+      <td>Specify the camera capture frame rate.</td>
+    </tr>
+    <tr>
+      <td>`--camera-high-speed`</td>
+      <td>Enable high-speed camera capture mode.</td>
+    </tr>
+    <tr>
+      <td>`--camera-id=<id>`</td>
+      <td>Specify the device camera ID to mirror.</td>
+    </tr>
+    <tr>
+      <td>`--camera-size=<width>x<height>`</td>
+      <td>Specify an explicit camera capture size.</td>
+    </tr>
+    <tr>
+      <td>`--camera-torch`</td>
+      <td>Turn on the camera torch immediately upon startup.</td>
+    </tr>
+    <tr>
+      <td>`--camera-zoom=<zoom>`</td>
+      <td>Specify the initial camera zoom level.</td>
+    </tr>
+    <tr>
+      <td>`--list-cameras`</td>
+      <td>List all accessible device cameras and configurations.</td>
+    </tr>
+    <tr>
+      <td>`--list-camera-sizes`</td>
+      <td>List the valid camera capture sizes.</td>
+    </tr>
+    <tr>
+      <th colspan="2" align="center"><strong>Input & Device Control</strong></th>
+    </tr>
+    <tr>
+      <td>`-G`, `--gamepad=<mode>`</td>
+      <td>Select how to send gamepad inputs (disabled, uhid, aoa). *Note: `-G` is an alias for `--gamepad=uhid` (or aoa if OTG).*</td>
+    </tr>
+    <tr>
+      <td>`-K`, `--keyboard=<mode>`</td>
+      <td>Select how to send keyboard inputs (disabled, sdk, uhid, aoa). *Note: `-K` is an alias for `--keyboard=uhid` (or aoa).*</td>
+    </tr>
+    <tr>
+      <td>`-M`, `--mouse=<mode>`</td>
+      <td>Select how to send mouse inputs (disabled, sdk, uhid, aoa). *Note: `-M` is an alias for `--mouse=uhid` (or aoa).*</td>
+    </tr>
+    <tr>
+      <td>`--mouse-bind=<xxxx[:xxxx]>`</td>
+      <td>Configure bindings of secondary clicks (right, middle, 4th, 5th).</td>
+    </tr>
+    <tr>
+      <td>`-n`, `--no-control`</td>
+      <td>Disable all device control (run in read-only/view-only mode).</td>
+    </tr>
+    <tr>
+      <td>`--keep-active`</td>
+      <td>Periodically signal user activity to prevent the device from sleeping.</td>
+    </tr>
+    <tr>
+      <td>`-w`, `--stay-awake`</td>
+      <td>Keep the device awake while scrcpy is running and plugged in.</td>
+    </tr>
+    <tr>
+      <td>`--screen-off-timeout=<seconds>`</td>
+      <td>Set the screen off timeout while scrcpy is running.</td>
+    </tr>
+    <tr>
+      <td>`--power-off-on-close`</td>
+      <td>Turn the device screen off when closing scrcpy.</td>
+    </tr>
+    <tr>
+      <td>`-S`, `--turn-screen-off`</td>
+      <td>Turn the device screen off immediately upon connection.</td>
+    </tr>
+    <tr>
+      <td>`--no-power-on`</td>
+      <td>Do not power on the device on start.</td>
+    </tr>
+    <tr>
+      <td>`--legacy-paste`</td>
+      <td>Inject computer clipboard text as a sequence of key events on Ctrl+V.</td>
+    </tr>
+    <tr>
+      <td>`--no-clipboard-autosync`</td>
+      <td>Disable automatic synchronization of clipboard data.</td>
+    </tr>
+    <tr>
+      <td>`--no-key-repeat`</td>
+      <td>Do not forward repeated key events when a key is held down.</td>
+    </tr>
+    <tr>
+      <td>`--no-mouse-hover`</td>
+      <td>Do not forward mouse hover events (motion without clicks).</td>
+    </tr>
+    <tr>
+      <td>`--otg`</td>
+      <td>Run in OTG mode to simulate physical keyboard and mouse via USB, without adb or mirroring.</td>
+    </tr>
+    <tr>
+      <td>`--prefer-text`</td>
+      <td>Inject alpha characters and space as text events instead of key events.</td>
+    </tr>
+    <tr>
+      <td>`--raw-key-events`</td>
+      <td>Inject key events for all input keys, ignoring text events.</td>
+    </tr>
+    <tr>
+      <td>`--shortcut-mod=<key>`</td>
+      <td>Specify the modifiers to use for scrcpy shortcuts (e.g., lctrl, lalt, lsuper). Default is lalt,lsuper.</td>
+    </tr>
+    <tr>
+      <td>`-t`, `--show-touches`</td>
+      <td>Enable "show touches" on start (physical touches only).</td>
+    </tr>
+    <tr>
+      <th colspan="2" align="center"><strong>App Launching & Recording</strong></th>
+    </tr>
+    <tr>
+      <td>`--list-apps`</td>
+      <td>List applications installed on the target device.</td>
+    </tr>
+    <tr>
+      <td>`--list-displays`</td>
+      <td>List device displays.</td>
+    </tr>
+    <tr>
+      <td>`--start-app=<name>`</td>
+      <td>Start an Android app by its package name upon connection. Use `?` for partial matches and `+` to force-stop before starting.</td>
+    </tr>
+    <tr>
+      <td>`-r`, `--record=<file.mp4>`</td>
+      <td>Record screen to a file.</td>
+    </tr>
+    <tr>
+      <td>`--record-format=<format>`</td>
+      <td>Force recording format (mp4, mkv, m4a, mka, opus, aac, flac, wav).</td>
+    </tr>
+    <tr>
+      <td>`--record-orientation=<value>`</td>
+      <td>Set the record orientation (0, 90, 180, 270). Default is 0.</td>
+    </tr>
+    <tr>
+      <td>`--time-limit=<seconds>`</td>
+      <td>Set the maximum mirroring time, in seconds.</td>
+    </tr>
+    <tr>
+      <th colspan="2" align="center"><strong>Connection & System Options</strong></th>
+    </tr>
+    <tr>
+      <td>`-d`, `--select-usb`</td>
+      <td>Use USB device if multiple devices are connected.</td>
+    </tr>
+    <tr>
+      <td>`-e`, `--select-tcpip`</td>
+      <td>Use TCP/IP device if multiple devices are connected.</td>
+    </tr>
+    <tr>
+      <td>`-s`, `--serial=<serial>`</td>
+      <td>Connect to a specific device by its serial number.</td>
+    </tr>
+    <tr>
+      <td>`--tcpip[=[+]ip[:port]]`</td>
+      <td>Configure and connect the device over TCP/IP.</td>
+    </tr>
+    <tr>
+      <td>`--force-adb-forward`</td>
+      <td>Do not attempt to use "adb reverse" to connect to the device.</td>
+    </tr>
+    <tr>
+      <td>`--kill-adb-on-close`</td>
+      <td>Kill adb when scrcpy terminates.</td>
+    </tr>
+    <tr>
+      <td>`--no-cleanup`</td>
+      <td>Disable restoring the device state (touches, stay awake, power mode) on exit.</td>
+    </tr>
+    <tr>
+      <td>`--no-terminal-title`</td>
+      <td>Disable terminal title updates.</td>
+    </tr>
+    <tr>
+      <td>`-p`, `--port=<port[:port]>`</td>
+      <td>Set the TCP port (range) used by the client to listen. Default is 27183:27199.</td>
+    </tr>
+    <tr>
+      <td>`--pause-on-exit[=mode]`</td>
+      <td>Configure terminal pause on exit (true, false, if-error) to read error messages.</td>
+    </tr>
+    <tr>
+      <td>`--push-target=<path>`</td>
+      <td>Set the target directory for pushing files by drag & drop. Default is `/sdcard/Download/`.</td>
+    </tr>
+    <tr>
+      <td>`--tunnel-host=<ip>`, `--tunnel-port=<port>`</td>
+      <td>Set the IP/port of the adb tunnel to reach the scrcpy server. Automatically enables `--force-adb-forward`.</td>
+    </tr>
+    <tr>
+      <td>`-v`, `--version`</td>
+      <td>Print the version of scrcpy.</td>
+    </tr>
+    <tr>
+      <td>`-V`, `--verbosity=<value>`</td>
+      <td>Set the log level (verbose, debug, info, warn, error). Default is info.</td>
+    </tr>
+    <tr>
+      <td>`--print-fps`</td>
+      <td>Start FPS counter to print framerate logs to the console.</td>
+    </tr>
+  </tbody>
+</table>
 
 # environment variables & exit status
 
