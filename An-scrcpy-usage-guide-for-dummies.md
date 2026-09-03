@@ -488,7 +488,7 @@ description of above flags in order :
   </tbody>
 </table>
 
-# environment variables & exit status
+# environment variables
 
 environment variables:
 
@@ -499,7 +499,7 @@ environment variables:
 | scrcpy_icon_dir | path to the icon directory. |
 | scrcpy_server_path | path to the server binary. |
 
-exit status:
+# exit status
 
 | Status | Description |
 |---|---|
