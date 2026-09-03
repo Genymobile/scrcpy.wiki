@@ -1,4 +1,4 @@
-valid for scrcpy 4.1
+valid for scrcpy 4.1  
 combined from readme, faq, and `scrcpy.exe -help`
 
 
