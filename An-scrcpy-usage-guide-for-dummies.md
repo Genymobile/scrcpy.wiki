@@ -42,7 +42,7 @@ description of above flags in order :
     if you know your ip and adb over tcp/ip is active, run in one command:  
     `$ scrcpy --tcpip=<your_android_ip>:5555`  
 # Command Line Flags
-# Command Line Flags (Combined Table)
+
 
 <table>
   <thead>
