@@ -11,8 +11,6 @@ description of above flags in order :
     - turn phone's screen off ONLY
     - limit fps ( save battery and prevent heating ) 
     - who needs audio and video anyways ?  
-        - [who needs alarm anyway  ? ](https://youtu.be/4YB-Lix9oN4)  
-        - [who needs radio anyways ? ](https://youtu.be/Ud3psboXIoo?t=5) 
     - prevent scrcpy blanking out ( due to sleep )  
     - make scrcpy capture your mouse ( like a fps game ) and then show a mouse cursor on android.
     - start app google play store ( you can then search any app and start it from play store )
