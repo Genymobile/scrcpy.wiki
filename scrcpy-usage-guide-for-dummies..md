@@ -24,7 +24,7 @@ $ adb connect <your_android_ip>:5555
 4. run scrcpy
 $ scrcpy --max-fps=30 --no-mouse-hover --no-audio -w  
 technologia : you can run various apps on android tv , use adb --install -g c:\path\to\anapp.apk , and mouse click works in it.
-
+$ scrcpy --no-audio --no-video --mouse=uhid --max-fps=40 # is a good start for android tv.
 
 5. shortcut (skip steps 1-4)
 if you know your ip and adb over tcp/ip is active, run in one command:
