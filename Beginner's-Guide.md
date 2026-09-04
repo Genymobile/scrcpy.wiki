@@ -3,7 +3,7 @@
 1.  keep adding tips
 2.  scrcpy command line flags are case sensitive !
 3.  useful flags for beginners. ( the flags list is too long )  
-    `--max-fps=30 --no-audio --no-video --stay-awake --start-app=com.android.vending`  
+    `--max-fps=30 --no-audio --no-video --keep-active -S -w --start-app=com.android.vending -M uhid`  
     lookup each in the cheat sheet.
 4. using the scrcpy as a virtual display ( launch apps like they are native to windows/linux )  
        - first unlock your device ( this wont work if your phone is on lockscreen  )   
