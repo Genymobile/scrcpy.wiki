@@ -1,3 +1,9 @@
+Prerequisites:
+- autoadb
+- powershell7, which is multi-platform
+
+I tested this on Win10.
+
 autoadb-with-output.ps1:
 ```pwsh
 <#
