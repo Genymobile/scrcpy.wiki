@@ -43,7 +43,7 @@ The [FAQ] is available in the following languages:
     5.  run `$ scrcpy`
     6.  if you know your ip and adb over tcp/ip is active, run in one command: `$ scrcpy --tcpip=<your_android_ip>:5555`
 7. you can run various apps on android tv , download the correct apk. use `adb --install -g c:\users\myewaste\downloads\anyapp.apk` , and mouse click and keyboard works in it. install firefox on tv. run linux inside your tv. go crazy. 
-
+8. [Autostart scrcpy on USB connection with console output with pwsh7 script](https://github.com/Genymobile/scrcpy/wiki/Autostart-scrcpy-on-USB-connection-with-console-output-with-pwsh7-script)
 ### keyboard shortcuts  
 https://github.com/Genymobile/scrcpy/blob/master/doc/shortcuts.md
 
