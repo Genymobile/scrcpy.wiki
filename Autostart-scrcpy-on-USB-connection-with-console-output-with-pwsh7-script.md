@@ -1,5 +1,5 @@
 Prerequisites:
-- autoadb
+- [autoadb](https://github.com/Genymobile/scrcpy/blob/master/doc/connection.md#autostart)
 - powershell7, which is multi-platform
 
 I tested this on Win10.
