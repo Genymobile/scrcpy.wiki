@@ -46,4 +46,17 @@ The [FAQ] is available in the following languages:
 8. [Autostart scrcpy on USB connection with console output with pwsh7 script](https://github.com/Genymobile/scrcpy/wiki/Autostart-scrcpy-on-USB-connection-with-console-output-with-pwsh7-script)
 ### keyboard shortcuts  
 https://github.com/Genymobile/scrcpy/blob/master/doc/shortcuts.md
+#### Use Cmd / Win-Key on Android in a scrcpy Windows
+This guide explains how to use the **Caps Lock** key as a modifier key (equivalent to the Windows key) on Android using Gboard and `scrcpy`.
 
+1. **Open Gboard Settings:** Android OS.
+Go to **Settings** > **System** > **Physical keyboard** on Android.
+
+2. **Configure Key Mappings:** Gboard.
+Tap **Customize keys** and select **Caps Lock**.
+
+3. **Assign Command Function:** Key Remap.
+Change the key mapping for Caps Lock to **Cmd** (corresponding to the Windows key).
+
+
+This enables shortcuts like `Caps Lock + Tab` for app switching in `scrcpy`.
