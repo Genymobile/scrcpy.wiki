@@ -26,7 +26,7 @@ The [FAQ] is available in the following languages:
  - [简体中文 (Simplified Chinese, `zh-CN`) - v3.1](https://github.com/Genymobile/scrcpy/wiki/FAQ.zh%E2%80%90CN)
  - [Português Brasileiro (Brazilian Portuguese, `pt-BR`) - v1.24](FAQ.pt-br.md)
 
-### tips
+## tips
 
 1.  keep adding tips
 2.  scrcpy command line flags are case sensitive !
@@ -47,11 +47,7 @@ The [FAQ] is available in the following languages:
     6.  if you know your ip and adb over tcp/ip is active, run in one command: `$ scrcpy --tcpip=<your_android_ip>:5555`
 7. you can run various apps on android tv , download the correct apk. use `adb --install -g c:\users\myewaste\downloads\anyapp.apk` , and mouse click and keyboard works in it. install firefox on tv. run linux inside your tv. go crazy. 
 
-### keyboard shortcuts  
-https://github.com/Genymobile/scrcpy/blob/master/doc/shortcuts.md
-#### Use Cmd / Win-Key on Android in a scrcpy Windows
-This guide explains how to use the **Caps Lock** key as a modifier key (equivalent to the Windows key) on Android using Gboard and `scrcpy`.
-
+## Enable e. g. `Caps Lock + Tab` for app switching in `scrcpy`
 1. **Open Gboard Settings:** Android OS.
 Go to **Settings** > **System** > **Physical keyboard** on Android.
 
@@ -59,7 +55,4 @@ Go to **Settings** > **System** > **Physical keyboard** on Android.
 Tap **Customize keys** and select **Caps Lock**.
 
 3. **Assign Command Function:** Key Remap.
-Change the key mapping for Caps Lock to **Cmd** (corresponding to the Windows key).
-
-
-This enables shortcuts like `Caps Lock + Tab` for app switching in `scrcpy`.
+Change the key mapping for Caps Lock to **Cmd**.
