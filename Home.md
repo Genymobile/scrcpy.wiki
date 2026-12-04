@@ -2,7 +2,7 @@
 Welcome to the scrcpy wiki!
 ## Subpages
 - [Fail safe connection over Wifi ("scrcpy-wifi-safe") on Github](https://github.com/silidev/scrcpy-wifi-safe)
-- [Autostart scrcpy on USB connection with console output with pwsh7 script](https://github.com/Genymobile/scrcpy/wiki/Autostart-scrcpy-on-USB-connection-with-console-output-with-pwsh7-script)
+- [Autostart scrcpy on USB connection with console output with pwsh7 script](https://github.com/silidev/AutoADB-plus)
 ## Translations
 ### README
 The [README] is available in the following languages:
