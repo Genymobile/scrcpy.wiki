@@ -43,17 +43,18 @@ The [FAQ] is available in the following languages:
 6.  using scrcpy over wifi/hotspot ( very useful for android tv as well )
     1.  activate adb over tcp/ip
         1.  `$ adb tcpip 5555` skip this for android 7/8 tvs (enabled by default).
-        2.  ALT : needs root https://github.com/RikkaApps/WADB.  also checkout checkout [temp root](https://awesome-temporary-root.pages.dev/) 
+        2.  ALT : needs root https://github.com/RikkaApps/WADB.  
         3.  ALT : if you have shizuku ( or root )  already running on android. you can run this command to activate adb tcpip mode  : `setprop service.adb.tcp.port 5555 && stop adbd && start adbd`
         4.  BEST ALT : needs shizuku. https://github.com/retransmit/DevSwitch ( right now it cant do adb tcpip toggle, maybe this feature will be added soon ) 
     3.  get your ip address `$ adb shell ip route`. example output: "blah blah blah ... src 10.144.13.148". unplug phone. ( hotspot users. on windows run `ipconfig`. your phone ip is the default gateway ipv4. on linux its `ifconfig` )
     4.  connect adb wirelessly `$ adb connect <your_android_ip>:5555`
     5.  run `$ scrcpy`
     6.  if you know your ip and adb over tcp/ip is active, run in one command: `$ scrcpy --tcpip=<your_android_ip>:5555`
-7. you can run various apps on android tv , download the correct apk. use `adb --install -g c:\users\myewaste\downloads\anyapp.apk` , and mouse click and keyboard works in it. install firefox on tv. run linux inside your tv. go crazy. 
+7. Remote Broken ? not working ? or is janky ( low quality mushy buttons or you hate slow response because IR is like that ) 
+    - use scrcpy in control only mode : `scrcpy --no-audio --no-video` ( you also wanna look at different mouse/keyboard modes in the docs ) 
 8. Android to android Scrcpy App. 
     -  super useful if your miracast is janky ( most people report that miracast is just janky, frame drops, stutters, disconnects. when using over long sessions ) 
-    -  [ScrcpyForAndroid](https://github.com/zwc456baby/ScrcpyForAndroid) . tested and working 👍  
+    -  https://github.com/zwc456baby/ScrcpyForAndroid/ . tested and working 👍  
     -  https://f-droid.org/packages/invalid.lena.scrcpy/. didnt test this one yet      
 9. Enable e. g. `Caps Lock + Tab` for app switching in `scrcpy`  
    NOTE : Someone Please Refine This ( i cant seem to follow this tip, i dont see configure key mappings setting , maybe this appears only when a certain keyboard mode is used in scrcpy )
