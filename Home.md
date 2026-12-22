@@ -52,6 +52,7 @@ The [FAQ] is available in the following languages:
     6.  if you know your ip and adb over tcp/ip is active, run in one command: `$ scrcpy --tcpip=<your_android_ip>:5555`
 7. you can run various apps on android tv , download the correct apk. use `adb --install -g c:\users\myewaste\downloads\anyapp.apk` , and mouse click and keyboard works in it. install firefox on tv. run linux inside your tv. go crazy. 
 8. Android to android Scrcpy App. 
+    -  super useful if your miracast is janky ( most people report that miracast is just janky, frame drops, stutters, disconnects. when using over long sessions ) 
     -  [ScrcpyForAndroid](https://github.com/zwc456baby/ScrcpyForAndroid) . tested and working 👍  
     -  https://f-droid.org/packages/invalid.lena.scrcpy/. didnt test this one yet      
 9. Enable e. g. `Caps Lock + Tab` for app switching in `scrcpy`  
