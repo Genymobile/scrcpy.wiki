@@ -50,8 +50,7 @@ The [FAQ] is available in the following languages:
     4.  connect adb wirelessly `$ adb connect <your_android_ip>:5555`
     5.  run `$ scrcpy`
     6.  if you know your ip and adb over tcp/ip is active, run in one command: `$ scrcpy --tcpip=<your_android_ip>:5555`
-7. Remote Broken ? not working ? or is janky ( low quality mushy buttons or you hate slow response because IR is like that ) 
-    - use scrcpy in control only mode : `scrcpy --no-audio --no-video` ( you also wanna look at different mouse/keyboard modes in the docs ) 
+7. use scrcpy in control only mode : `scrcpy --no-audio --no-video` ( you also wanna look at different mouse/keyboard modes in the docs ) 
 8. Android to android Scrcpy App. 
     -  super useful if your miracast is janky ( most people report that miracast is just janky, frame drops, stutters, disconnects. when using over long sessions ) 
     -  https://github.com/zwc456baby/ScrcpyForAndroid/ . tested and working 👍  
