@@ -28,7 +28,7 @@ The [FAQ] is available in the following languages:
 
 ## tips
 
-1.  keep adding and expanding the tips/tricks. so that they can find it out here easily, instead of finding about it later after racking their brains time with the docs. ( which most people don't read ) 
+1.  keep adding and expanding the tips/tricks. so that one can find it out here easily, instead of finding about it later after racking their brains with the docs. ( which most people don't read ) 
 2.  scrcpy command line flags are case sensitive !
 3.  useful flags for beginners. ( the flags list is too long )  
   `--max-fps=30 --no-audio --no-video --keep-active -S -w --start-app=com.android.vending -M -K --otg`  
