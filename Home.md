@@ -52,6 +52,10 @@ The [FAQ] is available in the following languages:
     6.  if you know your ip and adb over tcp/ip is active, run in one command: `$ scrcpy --tcpip=<your_android_ip>:5555`
 7. you can run various apps on android tv , download the correct apk. use `adb --install -g c:\users\myewaste\downloads\anyapp.apk` , and mouse click and keyboard works in it. install firefox on tv. run linux inside your tv. go crazy. 
 8. Incomplete Tip ( will do this later, i have the tools and everything, just not time/will, to actually test this with my tv ) : Using scrcpy from android to cast phone display to TV. this is janky. but better than miracast/google cast which is just trash ( frequent stuttering and drops when casting a movie for a longer periods. imo wifi direct is generally trash. )
+    - this is a cool app idea. to simplify this janky process. 
+    - the tv needs a app for scrcpy receiving
+    - wait they already exist : https://f-droid.org/packages/invalid.lena.scrcpy/ and https://apt.izzysoft.de/fdroid/index/apk/org.client.scrcpy
+    - someone needs to test these and write final guide here. 
 9. Enable e. g. `Caps Lock + Tab` for app switching in `scrcpy`  
    NOTE : Someone Please Refine This ( i cant seem to follow this tip, i dont see configure key mappings setting , maybe this appears only when a certain keyboard mode is used in scrcpy )
     1. **Open Gboard Settings:** Android OS. Go to **Settings** > **System** > **Physical keyboard** on Android.
