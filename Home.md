@@ -30,6 +30,8 @@ The [FAQ] is available in the following languages:
 
 1.  keep adding and expanding the tips/tricks. so that one can find it out here easily, instead of finding about it later after racking their brains with the docs. ( which most people don't read ) 
 2.  scrcpy command line flags are case sensitive !
+2. scrcpy has some cool keyboard shortcuts. some are : 
+    - press alt+O to turn display backlight off for your phone. to avoid burning your oled/amoled panel when using with -W or --stay-awake flag
 3.  useful flags for beginners. ( the flags list is too long )  
   `--max-fps=30 --no-audio --no-video --keep-active -S -w --start-app=com.android.vending -M -K --otg`  
   lookup each in the [docs](https://github.com/Genymobile/scrcpy/tree/master/doc). or `scrcpy -h`
